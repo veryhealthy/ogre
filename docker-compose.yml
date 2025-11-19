@@ -1,0 +1,29 @@
+services:
+    bot:
+        container_name: ogre-bot
+        restart: unless-stopped
+        build:
+            context: .
+            dockerfile: Dockerfile
+        environment:
+            - NODE_ENV=production
+        env_file:
+            - path: ./.env
+              required: false
+            - path: ./.env.production
+              required: false
+    postgres:
+        container_name: ogre-postgres
+        image: postgres:latest
+        restart: unless-stopped
+        environment:
+            - POSTGRES_USER=ogre
+            - POSTGRES_PASSWORD=d4ded81a84a797cd533d2570
+            - POSTGRES_DB=ogre
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+volumes:
+    postgres_data:
+    
+networks:
+    default: {}

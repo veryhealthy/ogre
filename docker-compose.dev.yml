@@ -1,0 +1,18 @@
+services:
+    postgres:
+            container_name: ogre-postgres
+            image: postgres:latest
+            restart: unless-stopped
+            environment:
+                - POSTGRES_USER=ogre
+                - POSTGRES_PASSWORD=d4ded81a84a797cd533d2570
+                - POSTGRES_DB=ogre
+            ports:
+                - 5432:5432
+            volumes:
+                - postgres_data:/var/lib/postgresql/data
+volumes:
+    postgres_data:
+    
+networks:
+    default: {}
